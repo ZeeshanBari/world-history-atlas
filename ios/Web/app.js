@@ -54,7 +54,7 @@
     const fit = () => {
       const a = document.activeElement;
       const typing = !!a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !/checkbox|radio|range|button/.test(a.type)));
-      const kb = typing && !a.closest('.ov') && window.innerHeight - vv.height > 120;
+      const kb = typing && !a.closest('.ov') && document.documentElement.clientHeight - vv.height > 120; // innerHeight can shrink with the keyboard
       document.documentElement.style.setProperty('--vvh', vv.height + 'px');
       document.documentElement.classList.toggle('kb', kb);
       if (kb || !typing) window.scrollTo(0, 0);
