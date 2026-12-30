@@ -1,0 +1,74 @@
+[
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "921AE5BE-7815-4DD9-AC02-25B5C71A2339.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "4-wikipedia_0_E05C9C88-BCF6-4419-BC27-28A0458C4761.png",
+        "timestamp" : 1798672492.67
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "D23DF62F-4CF4-49C8-B77D-64C529DC05E5.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "3-card_0_B4F7DA31-9647-4710-852B-FFA2F5BEEFD5.png",
+        "timestamp" : 1798672398.51
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "702BB41B-1746-4F08-8BD3-97B148F2CD69.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "2-find_0_957EA5E3-510B-4835-BDDC-1A1AB7874466.png",
+        "timestamp" : 1798672389.043
+      },
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "D8FC2517-53AC-4EBB-AC13-DC3E2B602B58.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "1-start_0_2D3314EF-6100-4792-83E0-D59335CB0E8F.png",
+        "timestamp" : 1798672350.909
+      }
+    ],
+    "testIdentifier" : "AtlasUITests/testFindReadAndOpenWikipedia()",
+    "testIdentifierURL" : "test://com.apple.xcode/HistoryAtlas/HistoryAtlasUITests/AtlasUITests/testFindReadAndOpenWikipedia"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "41BC0E7A-0AF9-4482-B4EE-F86350B10F53.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "6-landscape_0_C80DE19F-0A86-49F4-92BF-EE06105B14D4.png",
+        "timestamp" : 1798672522.976
+      }
+    ],
+    "testIdentifier" : "AtlasUITests/testLandscape()",
+    "testIdentifierURL" : "test://com.apple.xcode/HistoryAtlas/HistoryAtlasUITests/AtlasUITests/testLandscape"
+  },
+  {
+    "attachments" : [
+      {
+        "configurationName" : "Test Scheme Action",
+        "deviceId" : "CDF303BA-CCBD-4A0B-B61C-30FBBF502EE2",
+        "deviceName" : "iPhone 17 Pro",
+        "exportedFileName" : "81755370-AB99-4B57-8603-6EAC3FC2E2A1.png",
+        "isAssociatedWithFailure" : false,
+        "suggestedHumanReadableName" : "5-after-restart_0_91CF07DA-3CE0-4F95-95C7-335ED8372B0A.png",
+        "timestamp" : 1798672602.12
+      }
+    ],
+    "testIdentifier" : "AtlasUITests/testProgressStaysAfterRestart()",
+    "testIdentifierURL" : "test://com.apple.xcode/HistoryAtlas/HistoryAtlasUITests/AtlasUITests/testProgressStaysAfterRestart"
+  }
+]

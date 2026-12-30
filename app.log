@@ -1,0 +1,58 @@
+getpwuid_r did not find a match for uid 501
+Timestamp               Ty Process[PID:TID]
+2026-12-30 23:12:08.739 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] load
+2026-12-30 23:12:17.865 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] served index.html, 5206508 bytes, download false
+2026-12-30 23:12:17.921 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] commit
+2026-12-30 23:12:19.630 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] page: script at 611.000000 ms
+2026-12-30 23:12:19.636 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] served app.css, 4801 bytes, download false
+2026-12-30 23:12:22.636 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-700-normal.woff2, 16968 bytes, download false
+2026-12-30 23:12:22.638 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-normal.woff2, 16580 bytes, download false
+2026-12-30 23:12:22.760 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-italic.woff2, 17692 bytes, download false
+2026-12-30 23:12:23.877 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] page: dom at 6065.000000 ms
+2026-12-30 23:12:23.877 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] page: atlas at 6066.000000 ms
+2026-12-30 23:12:27.265 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] ready
+2026-12-30 23:13:07.189 Df HistoryAtlas[45698:1dcf3] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-ext-700-normal.woff2, 8776 bytes, download false
+2026-12-30 23:15:11.432 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] load
+2026-12-30 23:15:13.194 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] served index.html, 5206508 bytes, download false
+2026-12-30 23:15:13.213 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] commit
+2026-12-30 23:15:13.227 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] page: script at 56.000000 ms
+2026-12-30 23:15:13.236 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] served app.css, 4801 bytes, download false
+2026-12-30 23:15:13.405 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-normal.woff2, 16580 bytes, download false
+2026-12-30 23:15:13.406 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-700-normal.woff2, 16968 bytes, download false
+2026-12-30 23:15:13.550 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-italic.woff2, 17692 bytes, download false
+2026-12-30 23:15:13.636 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] page: dom at 465.000000 ms
+2026-12-30 23:15:13.636 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] page: atlas at 465.000000 ms
+2026-12-30 23:15:14.631 Df HistoryAtlas[48819:1fe25] [com.zeeshanbari.historyatlas:app] ready
+2026-12-30 23:15:33.634 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] load
+2026-12-30 23:15:36.514 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] served index.html, 5206508 bytes, download false
+2026-12-30 23:15:36.549 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] commit
+2026-12-30 23:15:36.588 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] page: script at 112.000000 ms
+2026-12-30 23:15:36.603 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] served app.css, 4801 bytes, download false
+2026-12-30 23:15:36.823 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-normal.woff2, 16580 bytes, download false
+2026-12-30 23:15:36.824 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-700-normal.woff2, 16968 bytes, download false
+2026-12-30 23:15:37.000 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-italic.woff2, 17692 bytes, download false
+2026-12-30 23:15:37.172 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] page: dom at 649.000000 ms
+2026-12-30 23:15:37.173 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] page: atlas at 649.000000 ms
+2026-12-30 23:15:39.306 Df HistoryAtlas[49963:20934] [com.zeeshanbari.historyatlas:app] ready
+2026-12-30 23:16:07.635 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] load
+2026-12-30 23:16:10.214 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] served index.html, 5206508 bytes, download false
+2026-12-30 23:16:10.228 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] commit
+2026-12-30 23:16:10.250 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] page: script at 84.000000 ms
+2026-12-30 23:16:10.259 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] served app.css, 4801 bytes, download false
+2026-12-30 23:16:10.569 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-700-normal.woff2, 16968 bytes, download false
+2026-12-30 23:16:10.571 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-normal.woff2, 16580 bytes, download false
+2026-12-30 23:16:10.639 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-italic.woff2, 17692 bytes, download false
+2026-12-30 23:16:10.781 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] page: dom at 610.000000 ms
+2026-12-30 23:16:10.782 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] page: atlas at 610.000000 ms
+2026-12-30 23:16:13.245 Df HistoryAtlas[50776:211cf] [com.zeeshanbari.historyatlas:app] ready
+2026-12-30 23:16:32.320 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] load
+2026-12-30 23:16:35.100 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] served index.html, 5206508 bytes, download false
+2026-12-30 23:16:35.112 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] commit
+2026-12-30 23:16:35.147 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] page: script at 88.000000 ms
+2026-12-30 23:16:35.159 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] served app.css, 4801 bytes, download false
+2026-12-30 23:16:35.384 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-normal.woff2, 16580 bytes, download false
+2026-12-30 23:16:35.386 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-700-normal.woff2, 16968 bytes, download false
+2026-12-30 23:16:35.662 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] served atkinson-hyperlegible-latin-400-italic.woff2, 17692 bytes, download false
+2026-12-30 23:16:35.672 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] page: dom at 549.000000 ms
+2026-12-30 23:16:35.673 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] page: atlas at 549.000000 ms
+2026-12-30 23:16:38.057 Df HistoryAtlas[51635:219bd] [com.zeeshanbari.historyatlas:app] ready
