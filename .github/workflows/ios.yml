@@ -42,7 +42,7 @@ jobs:
         run: |
           xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/pictures
           find build/pictures -name '*.txt' -size -200k -delete
-xcrun simctl spawn "$SIM" log show --style compact --last 30m --predicate 'subsystem == "com.zeeshanbari.historyatlas"' > app.log 2>&1 || true
+          xcrun simctl spawn "$SIM" log show --style compact --last 30m --predicate 'subsystem == "com.zeeshanbari.historyatlas"' > app.log 2>&1 || true
       - if: always()
         working-directory: ios
         env:
