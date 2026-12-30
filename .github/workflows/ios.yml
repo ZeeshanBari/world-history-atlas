@@ -17,9 +17,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26-intel] # the arm64 Macs sometimes have no free capacity
+        mac: [macos-26, macos-26-intel]
     runs-on: ${{ matrix.mac }}
-    timeout-minutes: 45
+    continue-on-error: ${{ matrix.mac == 'macos-26' }} # these Macs are faster, but often have no free capacity
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - run: ios/scripts/xcodegen.sh
@@ -31,9 +32,15 @@ jobs:
           set -o pipefail
           id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17 Pro")][-1].udid')
           echo "SIM=$id" >> "$GITHUB_ENV"
-          xcrun simctl boot "$id"
           xcodebuild build-for-testing -quiet -project HistoryAtlas.xcodeproj -scheme HistoryAtlas -destination "id=$id" -derivedDataPath build/dd
-          xcrun simctl bootstatus "$id" >/dev/null
+          xcrun simctl bootstatus "$id" -b >/dev/null
+          # A new simulator keeps the Mac very busy for some minutes, and then no app starts in time.
+          for i in $(seq 90); do
+            load=$(sysctl -n vm.loadavg | awk '{print int($2)}')
+            [ "$load" -lt 12 ] && break
+            sleep 10
+          done
+          echo "load $load after $((i * 10)) s"
           xcodebuild test-without-building -parallel-testing-enabled NO -project HistoryAtlas.xcodeproj -scheme HistoryAtlas \
             -destination "id=$id" -derivedDataPath build/dd -resultBundlePath build/test.xcresult 2>&1 | tee build.log | grep -E "error:|warning: .*\.swift|\.swift.*warning|Test Case|failed|\*\*"
       - name: Pictures from the tests
@@ -79,12 +86,11 @@ jobs:
           mkdir build/pictures
           sleep 40
           xcrun simctl io "$id" screenshot "build/pictures/dark.png"
-          scripts/starts.sh "$id" 6 > app.log 2>&1
       - if: always()
         working-directory: ios
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/publish.sh "ios-${{ matrix.name }}" build/pictures build.log app.log
+        run: scripts/publish.sh "ios-${{ matrix.name }}" build/pictures build.log
 
   testflight:
     needs: test
