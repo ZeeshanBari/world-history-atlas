@@ -1,0 +1,36 @@
+/* Styles that the iPhone and iPad app adds to the atlas page. The page itself is not changed. */
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:block;src:url(/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:block;src:url(/atkinson-hyperlegible-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-12F,U+136-137,U+13B-13E,U+141-148,U+150-151,U+154-155,U+158-15B,U+15E-165,U+16A-16B,U+16E-173,U+178-17E,U+192,U+218-21B,U+2C7,U+2DD,U+2020,U+2113}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:block;src:url(/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:block;src:url(/atkinson-hyperlegible-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-12F,U+136-137,U+13B-13E,U+141-148,U+150-151,U+154-155,U+158-15B,U+15E-165,U+16A-16B,U+16E-173,U+178-17E,U+192,U+218-21B,U+2C7,U+2DD,U+2020,U+2113}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:italic;font-display:block;src:url(/atkinson-hyperlegible-latin-400-italic.woff2) format("woff2");unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:italic;font-display:block;src:url(/atkinson-hyperlegible-latin-ext-400-italic.woff2) format("woff2");unicode-range:U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-12F,U+136-137,U+13B-13E,U+141-148,U+150-151,U+154-155,U+158-15B,U+15E-165,U+16A-16B,U+16E-173,U+178-17E,U+192,U+218-21B,U+2C7,U+2DD,U+2020,U+2113}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:500;font-style:normal;font-display:block;src:url(/atkinson-hyperlegible-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+D,U+20-7E,U+A0-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2212,U+2215}
+@font-face{font-family:"Atkinson Hyperlegible Mono";font-weight:500;font-style:normal;font-display:block;src:url(/atkinson-hyperlegible-mono-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-12F,U+136-137,U+13B-13E,U+141-148,U+150-151,U+154-155,U+158-15B,U+15E-165,U+16A-16B,U+16E-173,U+178-17E,U+192,U+218-21B,U+2C7,U+2DD,U+2020,U+2113}
+
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,.chip,.kicker,.atl,.ahud,.actl,.actl2{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* Keep every control clear of the camera housing, the rounded corners and the home bar. */
+body.only{padding-bottom:0}
+body.only .atlas{box-sizing:border-box;
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+ background:linear-gradient(light-dark(#cfe1ec,#0d1a2a) 0 50%,var(--bg) 50%)}
+body.only .atlas.dk{background:var(--bg)}
+body.only .ov-top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* The keyboard is open: the map part fills the space above it, so the search results stay in view. */
+:root.kb body.only .atlas{height:var(--vvh)!important;padding-bottom:0}
+:root.kb .atl,:root.kb .astory{display:none!important}
+:root.kb .atlas.dk{grid-template-columns:0 minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) 0!important}
+:root.kb .apanel{top:8px;bottom:8px;max-height:none}
+
+/* A phone on its side: less text on top of the map. */
+@media(max-height:500px) and (orientation:landscape){
+ body.only .aleg,body.only #asn,body.only #amore,body.only .acred{display:none!important}
+ body.only .ayr{margin-bottom:0}
+}
+@media(orientation:landscape){
+ body.only .atlas{background:var(--bg)}
+ body.only .atlas:not(.dk) .astory{left:calc(12px + env(safe-area-inset-left,0px));margin-bottom:env(safe-area-inset-bottom,0px)}
+}
