@@ -17,9 +17,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mac: [macos-26, macos-26-intel]
+        mac: [macos-26-intel] # macos-26 is faster, but had no free capacity in December 2026
     runs-on: ${{ matrix.mac }}
-    continue-on-error: ${{ matrix.mac == 'macos-26' }} # these Macs are faster, but often have no free capacity
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4

@@ -45,9 +45,11 @@ final class AtlasUITests: XCTestCase {
         let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'Wikipedia'")).firstMatch
         XCTAssertTrue(link.waitForExistence(timeout: 30))
         link.tap()
+        let address = app.descendants(matching: .any).matching(NSPredicate(format: "elementType != %lu AND (label CONTAINS 'wikipedia.org' OR value CONTAINS 'wikipedia.org')", XCUIElement.ElementType.link.rawValue)).firstMatch
+        let opened = address.waitForExistence(timeout: 60)
         sleep(20)
         picture("4-wikipedia")
-        XCTAssertFalse(link.isHittable, "Wikipedia did not open on top of the atlas")
+        XCTAssertTrue(opened, "Wikipedia did not open on top of the atlas")
     }
 
     func testListenStartsAndStops() {

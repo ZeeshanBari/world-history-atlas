@@ -60,6 +60,8 @@
       if (kb || !typing) window.scrollTo(0, 0);
     };
     vv.addEventListener('resize', fit);
+    // The size can change before or after the focus, so look again when the keyboard has stopped moving.
+    document.addEventListener('focusin', () => { for (const ms of [50, 400, 900]) setTimeout(fit, ms); });
     document.addEventListener('focusout', () => setTimeout(fit, 50));
   }
 
