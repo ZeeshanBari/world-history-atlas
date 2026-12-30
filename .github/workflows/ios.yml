@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: macos-26
+    runs-on: macos-26-intel # the arm64 Macs had no free capacity in December 2026
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -52,7 +52,7 @@ jobs:
 
   testflight:
     needs: test
-    runs-on: macos-26
+    runs-on: macos-26-intel # the arm64 Macs had no free capacity in December 2026
     timeout-minutes: 45
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
