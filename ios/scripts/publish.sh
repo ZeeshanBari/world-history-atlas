@@ -8,4 +8,8 @@ find "$out" -name '*.png' -exec sips -Z 1300 {} \; >/dev/null
 url=$(git remote get-url origin); auth=$(git config --get-all http.https://github.com/.extraheader || true)
 cd "$out"; git init -q; git add -A
 git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "$name $GITHUB_RUN_ID"
-git -c http.https://github.com/.extraheader="${auth:-AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64)}" push -qf "$url" "HEAD:refs/ci/$name"
+for i in 1 2 3; do
+  git -c http.https://github.com/.extraheader="${auth:-AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64)}" push -qf "$url" "HEAD:refs/ci/$name" && exit 0
+  sleep 10
+done
+exit 1

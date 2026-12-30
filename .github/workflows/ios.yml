@@ -53,6 +53,7 @@ jobs:
         working-directory: ios
         env:
           GH_TOKEN: ${{ github.token }}
+        continue-on-error: true # only pictures and a log
         run: scripts/publish.sh ios-tests-${{ matrix.mac }} build/pictures build.log app.log
 
   pictures:
@@ -65,6 +66,7 @@ jobs:
           - { name: iphone, device: 'iPhone 17 Pro' }
           - { name: ipad, device: 'iPad Air 11-inch (M4)' }
     runs-on: macos-26-intel
+    continue-on-error: true # pictures only: the tests are in the job above
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -89,6 +91,7 @@ jobs:
         working-directory: ios
         env:
           GH_TOKEN: ${{ github.token }}
+        continue-on-error: true # only pictures and a log
         run: scripts/publish.sh "ios-${{ matrix.name }}" build/pictures build.log
 
   testflight:
