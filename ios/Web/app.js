@@ -60,6 +60,15 @@
     document.addEventListener('focusout', () => setTimeout(fit, 50));
   }
 
+  // A tap on a search result while the keyboard is open: close the keyboard first, so that the map puts the place in the middle of its full size.
+  window.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('#apanel button:not(.x)');
+    if (!b || !document.documentElement.classList.contains('kb')) return;
+    e.stopImmediatePropagation(); e.preventDefault();
+    document.activeElement.blur();
+    setTimeout(() => { document.documentElement.classList.remove('kb'); requestAnimationFrame(() => setTimeout(() => b.click(), 60)); }, 120);
+  }, true);
+
   // Tell the app when the atlas is on the screen, so that it can take the start screen away.
   let ready = false;
   const look = () => {

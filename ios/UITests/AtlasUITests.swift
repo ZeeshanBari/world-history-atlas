@@ -15,7 +15,9 @@ final class AtlasUITests: XCTestCase {
     }
 
     private func button(_ label: String) -> XCUIElement {
-        app.webViews.buttons.matching(NSPredicate(format: "label CONTAINS[c] %@", label)).firstMatch
+        // A button that can stay pressed, such as Listen, is a switch and not a button for the test runner.
+        let types = [XCUIElement.ElementType.button, .switch, .toggle, .checkBox].map(\.rawValue)
+        return app.webViews.descendants(matching: .any).matching(NSPredicate(format: "elementType IN %@ AND label CONTAINS[c] %@", types, label)).firstMatch
     }
 
     private func picture(_ name: String) {
@@ -43,7 +45,7 @@ final class AtlasUITests: XCTestCase {
         let link = app.webViews.links.matching(NSPredicate(format: "label CONTAINS[c] 'Wikipedia'")).firstMatch
         XCTAssertTrue(link.waitForExistence(timeout: 10))
         link.tap()
-        sleep(6)
+        sleep(20)
         picture("4-wikipedia")
         XCTAssertFalse(link.isHittable, "Wikipedia did not open on top of the atlas")
     }

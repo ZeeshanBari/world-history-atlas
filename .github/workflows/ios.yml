@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - run: ios/scripts/xcodegen.sh
       - run: xcodegen
         working-directory: ios
       - name: Test in an iPhone simulator
@@ -51,7 +51,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: which xcodegen || brew install xcodegen
+      - run: ios/scripts/xcodegen.sh
       - name: Start the app in dark mode
         working-directory: ios
         env:
@@ -104,11 +104,12 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" -q install 'pyjwt[crypto]'
           TEAM=$("$RUNNER_TEMP/venv/bin/python" ios/scripts/asc.py prepare)
           echo "TEAM=$TEAM" >> "$GITHUB_ENV"
+      - if: steps.key.outputs.found
+        run: ios/scripts/xcodegen.sh
       - name: Build and upload
         if: steps.key.outputs.found
         working-directory: ios
         run: |
-          which xcodegen || brew install xcodegen
           xcodegen
           xcodebuild archive -quiet -project HistoryAtlas.xcodeproj -scheme HistoryAtlas \
             -destination 'generic/platform=iOS' -archivePath build/HistoryAtlas.xcarchive \

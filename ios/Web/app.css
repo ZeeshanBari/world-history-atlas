@@ -16,7 +16,7 @@ body.only{padding-bottom:0}
 body.only .atlas{box-sizing:border-box;
  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
  background:linear-gradient(light-dark(#cfe1ec,#0d1a2a) 0 50%,var(--bg) 50%)}
-body.only .atlas.dk{background:var(--bg)}
+@media(min-width:701px){body.only .atlas.dk{background:var(--bg)}}
 body.only .ov-top{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 
 /* The keyboard is open: the map part fills the space above it, so the search results stay in view. */
