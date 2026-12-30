@@ -14,7 +14,11 @@ jobs:
   test:
     permissions:
       contents: write # for scripts/publish.sh
-    runs-on: macos-26-intel # the arm64 Macs had no free capacity in December 2026
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-26, macos-26-intel] # the arm64 Macs sometimes have no free capacity
+    runs-on: ${{ matrix.mac }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
@@ -31,12 +35,15 @@ jobs:
       - name: Pictures from the tests
         if: always()
         working-directory: ios
-        run: xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/pictures
+        run: |
+          xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/pictures
+          find build/pictures -name '*.txt' -size -200k -delete
+          xcrun simctl spawn booted log show --style compact --last 40m --predicate 'subsystem == "com.zeeshanbari.historyatlas" OR (process == "HistoryAtlas" AND eventMessage CONTAINS[c] "terminat")' > app.log || true
       - if: always()
         working-directory: ios
         env:
           GH_TOKEN: ${{ github.token }}
-        run: scripts/publish.sh ios-tests build/pictures build.log
+        run: scripts/publish.sh ios-tests-${{ matrix.mac }} build/pictures build.log app.log
 
   pictures:
     permissions:

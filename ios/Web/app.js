@@ -4,6 +4,9 @@
   const boot = window.__BOOT || {};
   delete window.__BOOT;
 
+  const mark = name => post('mark', { name, ms: performance.now() });
+  mark('script');
+
   // Saved progress. The app keeps its own copy, and puts it back if the web storage is empty.
   try {
     for (const [k, v] of Object.entries(boot.saved || {})) if (localStorage.getItem(k) === null) localStorage.setItem(k, v);
@@ -75,10 +78,12 @@
     watchYear();
     if (!ready && document.querySelector('#amap svg, #amap canvas') && document.querySelector('#ay')?.textContent) {
       ready = true;
+      mark('atlas');
       requestAnimationFrame(() => requestAnimationFrame(() => post('ready')));
     }
   };
   document.addEventListener('DOMContentLoaded', () => {
+    mark('dom');
     look();
     new MutationObserver(look).observe(document.querySelector('#main') || document.body, { childList: true, subtree: true });
   });

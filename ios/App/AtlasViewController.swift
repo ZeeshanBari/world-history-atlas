@@ -1,6 +1,9 @@
+import OSLog
 import SafariServices
 import UIKit
 import WebKit
+
+let log = Logger(subsystem: "com.zeeshanbari.historyatlas", category: "app")
 
 /// Shows the atlas page from the app's own files, and gives it the voice, touch feedback and storage of the phone.
 final class AtlasViewController: UIViewController {
@@ -50,6 +53,7 @@ final class AtlasViewController: UIViewController {
     private func load() {
         isReady = false
         installScripts()
+        log.notice("load")
         web.load(URLRequest(url: AtlasContent.home))
         watchdog?.cancel()
         watchdog = Task { [weak self] in
@@ -84,6 +88,7 @@ final class AtlasViewController: UIViewController {
         spinner.startAnimating()
         let stack = UIStackView(arrangedSubviews: [title, spinner])
         stack.axis = .vertical
+        stack.alignment = .center
         stack.spacing = 14
         stack.translatesAutoresizingMaskIntoConstraints = false
         cover.addSubview(stack)
@@ -106,7 +111,10 @@ final class AtlasViewController: UIViewController {
     fileprivate func receive(_ body: Any) {
         guard let message = body as? [String: Any], let type = message["type"] as? String else { return }
         switch type {
+        case "mark":
+            log.notice("page: \(message["name"] as? String ?? "", privacy: .public) at \(message["ms"] as? Double ?? -1) ms")
         case "ready":
+            log.notice("ready")
             atlasIsOnScreen()
         case "save":
             if let key = message["key"] as? String, let value = message["value"] as? String { store.save(value, for: key) }
@@ -131,6 +139,10 @@ final class AtlasViewController: UIViewController {
 }
 
 extension AtlasViewController: WKNavigationDelegate, WKUIDelegate {
+    func webView(_ webView: WKWebView, didCommit navigation: WKNavigation!) { log.notice("commit") }
+    func webView(_ webView: WKWebView, didFail navigation: WKNavigation!, withError error: any Error) { log.error("fail \(error)") }
+    func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: any Error) { log.error("fail early \(error)") }
+
     func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction) async -> WKNavigationActionPolicy {
         guard let url = action.request.url else { return .cancel }
         if url.scheme == AtlasContent.scheme || url.scheme == "about" { return .allow }
@@ -147,6 +159,7 @@ extension AtlasViewController: WKNavigationDelegate, WKUIDelegate {
 
     /// iOS can stop the page to free memory. The year and the view are in the saved progress, so a reload brings them back.
     func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {
+        log.error("the page process stopped")
         voice.stop()
         load()
     }

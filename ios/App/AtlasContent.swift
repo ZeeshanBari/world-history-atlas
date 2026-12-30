@@ -55,6 +55,7 @@ final class AtlasContent: NSObject, WKURLSchemeHandler {
         task.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1", headerFields: headers)!)
         task.didReceive(data)
         task.didFinish()
+        log.notice("served \(name, privacy: .public), \(data.count) bytes, download \(self.isUsingDownload)")
     }
 
     func webView(_ webView: WKWebView, stop task: any WKURLSchemeTask) {}
