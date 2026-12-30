@@ -12,13 +12,13 @@ concurrency:
 
 jobs:
   test:
+    continue-on-error: true # the result job decides
+    outputs:
+      tested: ${{ steps.tests.outputs.tested }}
+      failed: ${{ steps.real.outputs.failed }}
     permissions:
       contents: write # for scripts/publish.sh
-    strategy:
-      fail-fast: false
-      matrix:
-        mac: [macos-26-intel] # macos-26 is faster, but had no free capacity in December 2026
-    runs-on: ${{ matrix.mac }}
+    runs-on: macos-26-intel # macos-26 is faster, but had no free capacity in December 2026
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -26,24 +26,12 @@ jobs:
       - run: xcodegen
         working-directory: ios
       - name: Test in an iPhone simulator
+        id: tests
         working-directory: ios
-        run: |
-          set -o pipefail
-          id=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name=="iPhone 17 Pro")][-1].udid')
-          echo "SIM=$id" >> "$GITHUB_ENV"
-          xcodebuild build-for-testing -quiet -project HistoryAtlas.xcodeproj -scheme HistoryAtlas -destination "id=$id" -derivedDataPath build/dd
-          xcrun simctl bootstatus "$id" -b >/dev/null
-          # A new simulator keeps the Mac very busy for some minutes, and then no app starts in time.
-          for i in $(seq 90); do
-            load=$(sysctl -n vm.loadavg | awk '{print int($2)}')
-            [ "$load" -lt 12 ] && break
-            sleep 10
-          done
-          echo "load $load after $((i * 10)) s"
-          xcodebuild test-without-building -parallel-testing-enabled NO -project HistoryAtlas.xcodeproj -scheme HistoryAtlas \
-            -destination "id=$id" -derivedDataPath build/dd -resultBundlePath build/test.xcresult 2>&1 | tee build.log | grep -E "error:|warning: .*\.swift|\.swift.*warning|Test Case|failed|\*\*"
+        run: scripts/test.sh
       - name: Pictures from the tests
         if: always()
+        continue-on-error: true # only pictures and a log
         working-directory: ios
         run: |
           xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/pictures
@@ -54,7 +42,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         continue-on-error: true # only pictures and a log
-        run: scripts/publish.sh ios-tests-${{ matrix.mac }} build/pictures build.log app.log
+        run: scripts/publish.sh ios-tests-macos-26-intel build/pictures build.log app.log
+      - id: real
+        if: failure()
+        run: echo "failed=yes" >> "$GITHUB_OUTPUT"
 
   pictures:
     permissions:
@@ -96,6 +87,10 @@ jobs:
 
   testflight:
     needs: test
+    if: needs.test.outputs.tested == 'yes'
+    continue-on-error: true # the result job decides
+    outputs:
+      failed: ${{ steps.real.outputs.failed }}
     timeout-minutes: 45
     runs-on: macos-26-intel # the arm64 Macs had no free capacity in December 2026
     env:
@@ -157,3 +152,19 @@ jobs:
         run: '"$RUNNER_TEMP/venv/bin/python" ios/scripts/asc.py testers'
       - if: always()
         run: rm -f "$RUNNER_TEMP/AuthKey.p8"
+      - id: real
+        if: failure()
+        run: echo "failed=yes" >> "$GITHUB_OUTPUT"
+
+  # The run fails, and GitHub sends an email, only when a step of these jobs really failed.
+  # A job that got no Mac, or ran out of time, has no such step.
+  result:
+    needs: [test, testflight]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ "${{ needs.test.outputs.failed }}${{ needs.testflight.outputs.failed }}" ]; then
+            echo "::error::The app has a real failure. See the test and testflight jobs."
+            exit 1
+          fi
