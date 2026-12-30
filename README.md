@@ -4,7 +4,7 @@ A map and a timeline of world history in one page.
 
 **Open it: https://zeeshanbari.github.io/world-history-atlas/**
 
-Pick any year and any place to see the events, people, states, cities, peoples and World Heritage places there. Each card links to Wikipedia. The atlas also has the history of every country step by step, broad lenses such as faith, trade and science, and tests with spaced review. Your review list stays in your own browser.
+The atlas opens on the whole world. Pick any year and any place to see the events, people, states, cities, peoples and World Heritage places there. A side list shows what happens in each of 17 parts of the world in that year, and lines on the map show the trade routes, migrations and voyages that link them. Each card links to Wikipedia. The atlas also has the history of every country step by step, broad lenses such as faith, trade and science, and tests with spaced review. Your review list stays in your own browser.
 
 The whole atlas is one file, `index.html`.
 
