@@ -12,6 +12,8 @@ concurrency:
 
 jobs:
   test:
+    permissions:
+      contents: write # for scripts/publish.sh
     runs-on: macos-26-intel # the arm64 Macs had no free capacity in December 2026
     timeout-minutes: 45
     steps:
@@ -30,19 +32,21 @@ jobs:
         if: always()
         working-directory: ios
         run: xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/pictures
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: tests
-          path: |
-            ios/build/pictures
-            ios/build.log
+      - if: always()
+        working-directory: ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish.sh ios-tests build/pictures build.log
 
   pictures:
+    permissions:
+      contents: write # for scripts/publish.sh
     strategy:
       fail-fast: false
       matrix:
-        device: ['iPhone 17 Pro', 'iPad Air 11-inch (M4)']
+        include:
+          - { name: iphone, device: 'iPhone 17 Pro' }
+          - { name: ipad, device: 'iPad Air 11-inch (M4)' }
     runs-on: macos-26-intel
     timeout-minutes: 25
     steps:
@@ -56,7 +60,7 @@ jobs:
           id=$(xcrun simctl list devices available -j | jq -r --arg d "$DEVICE" '[.devices[][] | select(.name==$d)][-1].udid')
           xcrun simctl boot "$id"
           xcodegen
-          xcodebuild build -quiet -project HistoryAtlas.xcodeproj -scheme HistoryAtlas -destination "id=$id" -derivedDataPath build/dd
+          xcodebuild build -quiet -project HistoryAtlas.xcodeproj -scheme HistoryAtlas -destination "id=$id" -derivedDataPath build/dd > build.log 2>&1
           xcrun simctl bootstatus "$id" >/dev/null
           xcrun simctl ui "$id" appearance dark
           xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/HistoryAtlas.app
@@ -64,15 +68,16 @@ jobs:
           mkdir build/pictures
           sleep 40
           xcrun simctl io "$id" screenshot "build/pictures/dark.png"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dark ${{ matrix.device }}
-          path: ios/build/pictures
+      - if: always()
+        working-directory: ios
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: scripts/publish.sh "ios-${{ matrix.name }}" build/pictures build.log
 
   testflight:
     needs: test
-    runs-on: macos-26-intel # the arm64 Macs had no free capacity in December 2026
     timeout-minutes: 45
+    runs-on: macos-26-intel # the arm64 Macs had no free capacity in December 2026
     env:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
