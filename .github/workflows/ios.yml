@@ -121,16 +121,20 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" -q install 'pyjwt[crypto]'
           TEAM=$("$RUNNER_TEMP/venv/bin/python" ios/scripts/asc.py prepare)
           echo "TEAM=$TEAM" >> "$GITHUB_ENV"
-      - if: steps.key.outputs.found
-        run: ios/scripts/xcodegen.sh
-      - name: Build and upload
-        if: steps.key.outputs.found
+      - run: ios/scripts/xcodegen.sh
+      - name: Build for the App Store
         working-directory: ios
         run: |
           xcodegen
           xcodebuild archive -quiet -project HistoryAtlas.xcodeproj -scheme HistoryAtlas \
             -destination 'generic/platform=iOS' -archivePath build/HistoryAtlas.xcarchive \
             CURRENT_PROJECT_VERSION=${{ github.run_number }}.${{ github.run_attempt }} CODE_SIGNING_ALLOWED=NO
+          plutil -p build/HistoryAtlas.xcarchive/Products/Applications/HistoryAtlas.app/Info.plist
+          ls build/HistoryAtlas.xcarchive/Products/Applications/HistoryAtlas.app/{index.html,app.js,app.css}
+      - name: Upload to TestFlight
+        if: steps.key.outputs.found
+        working-directory: ios
+        run: |
           cat > build/export.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
