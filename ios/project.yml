@@ -55,5 +55,6 @@ schemes:
         HistoryAtlasUITests: [test]
     test:
       targets: [HistoryAtlasUITests]
+      preferredScreenCaptureFormat: screenshots # a screen recording makes the GitHub Macs too slow
     archive:
       config: Release
