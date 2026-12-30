@@ -1,0 +1,22 @@
+Application, 0x108e355d0, pid: 5296, label: 'History Atlas' <App element pid: 5296>
+  Window (Main), 0x108e375c0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4426065728.3>
+    Other, 0x108e37980, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4426066656.4>
+      Other, 0x108e37aa0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4426094544.5>
+        Other, 0x108e376e0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4422949904.6>
+          Other, 0x108e37800, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4427182608.7>
+            Other, 0x108e37bc0, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4422967824.8>
+              WebView, 0x108e37ce0, {{0.0, 0.0}, {402.0, 874.0}}, identifier: 'atlas' <AX element pid: 5296, elementOrHash.elementID: 4437727232.9>
+                WebView, 0x108e37e00, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4429475328.11>
+                  WebView, 0x108e37f20, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4437845504.12>
+                  Other, 0x108e38040, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 5296, elementOrHash.elementID: 4427280320.13>
+                    Other, 0x108e38160, {{396.0, 802.0}, {3.0, 7.0}} <AX element pid: 5296, elementOrHash.elementID: 4427280784.16>
+                  Other, 0x108e38280, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 5296, elementOrHash.elementID: 4427278832.14>
+                    Other, 0x108e383a0, {{330.0, 868.0}, {7.0, 3.0}} <AX element pid: 5296, elementOrHash.elementID: 4427279296.17>
+                  Other, 0x108e384c0, {{369.0, 62.0}, {30.0, 750.0}}, label: 'Vertical scroll bar, 1 page', value: 0% <AX element pid: 5296, elementOrHash.elementID: 4427280320.13>
+                    Other, 0x108e385e0, {{396.0, 802.0}, {3.0, 7.0}} <AX element pid: 5296, elementOrHash.elementID: 4427280784.16>
+                  Other, 0x108e38700, {{62.0, 841.0}, {278.0, 30.0}}, label: 'Horizontal scroll bar, 1 page', value: 0% <AX element pid: 5296, elementOrHash.elementID: 4427278832.14>
+                    Other, 0x108e38820, {{330.0, 868.0}, {7.0, 3.0}} <AX element pid: 5296, elementOrHash.elementID: 4427279296.17>
+              Other, 0x108e38940, {{0.0, 0.0}, {402.0, 874.0}} <AX element pid: 5296, elementOrHash.elementID: 4427201024.10>
+                Other, 0x108e38a60, {{191.0, 405.7}, {20.0, 62.7}} <AX element pid: 5296, elementOrHash.elementID: 4426156640.19>
+                  StaticText, 0x108e38b80, {{191.0, 405.7}, {20.0, 28.7}}, label: 'World History Atlas' <AX element pid: 5296, elementOrHash.elementID: 4426149200.20>
+                  ActivityIndicator, 0x108e38ca0, {{191.0, 448.3}, {20.0, 20.0}}, label: 'In progress', value: 1 <AX element pid: 5296, elementOrHash.elementID: 4427216032.21>

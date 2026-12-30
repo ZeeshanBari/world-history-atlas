@@ -1,0 +1,6 @@
+Query chain:
+ →Find: Target Application 'com.zeeshanbari.historyatlas'
+  ↪︎Find: Descendants matching type WebView
+    ↪︎Find: Descendants matching type Any
+      ↪︎Find: Elements matching predicate 'elementType IN {9, 40, 41, 12} AND label CONTAINS[c] "Find"'
+        ↪︎Find: First Match
