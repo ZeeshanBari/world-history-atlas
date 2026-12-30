@@ -26,29 +26,48 @@ jobs:
           xcodebuild test -project HistoryAtlas.xcodeproj -scheme HistoryAtlas \
             -destination 'platform=iOS Simulator,name=iPhone 17 Pro' \
             -derivedDataPath build/dd -resultBundlePath build/test.xcresult 2>&1 | tee build.log | grep -E "error:|warning: .*\.swift|\.swift.*warning|Test Case|failed|\*\*"
-      - name: Pictures from the tests, an iPad and dark mode
+      - name: Pictures from the tests
         if: always()
         working-directory: ios
-        run: |
-          mkdir -p build/pictures
-          xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/pictures || true
-          APP=build/dd/Build/Products/Debug-iphonesimulator/HistoryAtlas.app
-          for d in 'iPhone 17 Pro' 'iPad Air 11-inch (M4)'; do
-            id=$(xcrun simctl list devices available -j | jq -r --arg d "$d" '[.devices[][] | select(.name==$d)][-1].udid')
-            xcrun simctl bootstatus "$id" -b >/dev/null
-            xcrun simctl ui "$id" appearance dark
-            xcrun simctl install "$id" "$APP"
-            xcrun simctl launch "$id" com.zeeshanbari.historyatlas
-            sleep 25
-            xcrun simctl io "$id" screenshot "build/pictures/dark-$d.png"
-          done
+        run: xcrun xcresulttool export attachments --path build/test.xcresult --output-path build/pictures
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pictures
+          name: tests
           path: |
             ios/build/pictures
             ios/build.log
+
+  pictures:
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ['iPhone 17 Pro', 'iPad Air 11-inch (M4)']
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: which xcodegen || brew install xcodegen
+      - name: Start the app in dark mode
+        working-directory: ios
+        env:
+          DEVICE: ${{ matrix.device }}
+        run: |
+          id=$(xcrun simctl list devices available -j | jq -r --arg d "$DEVICE" '[.devices[][] | select(.name==$d)][-1].udid')
+          xcrun simctl boot "$id"
+          xcodegen
+          xcodebuild build -quiet -project HistoryAtlas.xcodeproj -scheme HistoryAtlas -destination "id=$id" -derivedDataPath build/dd
+          xcrun simctl bootstatus "$id" >/dev/null
+          xcrun simctl ui "$id" appearance dark
+          xcrun simctl install "$id" build/dd/Build/Products/Debug-iphonesimulator/HistoryAtlas.app
+          xcrun simctl launch "$id" com.zeeshanbari.historyatlas
+          mkdir build/pictures
+          sleep 40
+          xcrun simctl io "$id" screenshot "build/pictures/dark.png"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dark ${{ matrix.device }}
+          path: ios/build/pictures
 
   testflight:
     needs: test
