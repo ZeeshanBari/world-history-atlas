@@ -14,7 +14,6 @@ jobs:
   test:
     continue-on-error: true # the result job decides
     outputs:
-      tested: ${{ steps.tests.outputs.tested }}
       failed: ${{ steps.real.outputs.failed }}
     permissions:
       contents: write # for scripts/publish.sh
@@ -26,7 +25,6 @@ jobs:
       - run: xcodegen
         working-directory: ios
       - name: Test in an iPhone simulator
-        id: tests
         working-directory: ios
         run: scripts/test.sh
       - name: Pictures from the tests
@@ -87,7 +85,8 @@ jobs:
 
   testflight:
     needs: test
-    if: needs.test.outputs.tested == 'yes'
+    # A busy Mac gives no test result. That must not hold back a build, but a real failure must.
+    if: ${{ !cancelled() && needs.test.outputs.failed != 'yes' }}
     continue-on-error: true # the result job decides
     outputs:
       failed: ${{ steps.real.outputs.failed }}

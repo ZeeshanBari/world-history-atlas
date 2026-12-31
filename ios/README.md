@@ -15,4 +15,4 @@ A small Swift app that shows `../index.html` from its own files, so the atlas wo
 
 ## TestFlight
 
-Each push that changes `ios/` runs `.github/workflows/ios.yml`: tests in a simulator, then an upload to TestFlight. The upload needs three repository secrets from an App Store Connect team key with the Admin role: `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_PRIVATE_KEY` (the full text of the `.p8` file). The app record must exist in App Store Connect with the bundle ID `com.zeeshanbari.historyatlas`.
+Each push that changes `ios/` runs `.github/workflows/ios.yml`: tests in a simulator, then an upload to TestFlight, unless a test really failed. If the Mac was too busy to test, the run shows a warning and still uploads. The upload needs three repository secrets from an App Store Connect team key with the Admin role: `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_PRIVATE_KEY` (the full text of the `.p8` file). The app record must exist in App Store Connect with the bundle ID `com.zeeshanbari.historyatlas`.

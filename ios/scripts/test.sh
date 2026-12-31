@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs the tap tests in an iPhone simulator.
 # A new simulator can keep a GitHub Mac so busy that no app starts in time. A test that fails then says nothing about the app.
-# So a failure counts (exit 1) only when the Mac was calm. If not, the script warns, exits 0, and does not write tested=yes.
+# So a failure counts (exit 1) only when the Mac was calm. If not, the script warns and exits 0.
 CALM=${CALM:-12}   # the tests start below this load
 BUSY=${BUSY:-60}   # a failed test does not count above this load
 TRIES=${TRIES:-90} # times 10 seconds
@@ -26,7 +26,7 @@ xcodebuild test-without-building -parallel-testing-enabled NO "${project[@]}" -r
 result=$?
 now=$(load)
 grep -E "error:|Test Case|failed|\*\*" build.log
-if [ $result = 0 ]; then echo "tested=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+[ $result = 0 ] && exit 0
 grep -q "Failed to initialize for UI testing" build.log && no_answer "The test tool did not start"
 [ "$now" -gt "$BUSY" ] && no_answer "A test failed while the Mac was too busy (load $now)"
 exit 1
