@@ -21,7 +21,7 @@ jobs:
     runs-on: macos-26-intel # macos-26 is faster, but had no free capacity in December 2026
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: ios/scripts/xcodegen.sh
       - run: xcodegen
         working-directory: ios
@@ -60,7 +60,7 @@ jobs:
     continue-on-error: true # pictures only: the tests are in the job above
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: ios/scripts/xcodegen.sh
       - name: Start the app in dark mode
         working-directory: ios
@@ -98,7 +98,7 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Look for the App Store Connect key
         id: key
         env:
